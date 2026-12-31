@@ -1,41 +1,36 @@
-# Asteroid-Analysis
-Here, I analyzed a public dataset to produce graphs pertaining to a valid conclusion. This is a trial for further projects in detail. 
-# ExoSize-Analysis: Exoplanet & Asteroid Dimensional Scaling
+# How big are the asteroids that pass near Earth?
 
-A data science project that explores the physical dimensions of cosmic bodies. This project parses interstellar data to find the range of celestial diameters, creates targeted visual segmentations via histograms and pie charts, and statistically compares discovered planetary bodies against Earth's baseline dimensions.
+This Python script reads one week of NASA near-Earth object data and charts the estimated size of each asteroid.
 
-## 🚀 Project Overview
+## What I found
 
-The objective of this project is to analyze the distribution of exoplanetary sizes discovered across the universe and contextualize them against familiar solar system baselines. 
+For 1 to 7 June 2026, the data lists 30 asteroids.
 
-### Key Features
-* **Data Ingestion:** Collects and refines planet radius datasets from the NASA Exoplanet Archive.
-* **Distribution Modeling:** Maps the wide range of planet diameters using dynamic histograms.
-* **Target Range Segmentation:** Isolates specific size cohorts (e.g., "Earth-like" or "Super-Earths") via fractional pie charts.
-* **Baseline Benchmarking:** Computes the mean percentage variance to show whether discovered bodies are statistically larger or smaller than Earth.
+| Measure | Result |
+| --- | --- |
+| Average diameter | 0.207 km |
+| Median diameter | 0.099 km |
+| Smallest and largest | 0.007 km and 0.819 km |
+| At least 100 m across | 15 of 30 |
 
----
+The average is about twice the median because a few large asteroids pull it up.
 
-## 📊 Visualizations & Data Analysis
+## How it works
 
-### 1. Diameter Distribution (Histogram)
-The script calculates the true diameter from raw radius data and plots its frequency. This highlights the distribution patterns between small rocky worlds, gaseous sub-Neptunes, and massive Jovian gas giants.
+NASA gives a minimum and maximum estimated diameter for each asteroid. The script uses the midpoint, then draws a histogram and a pie chart and compares the average with Earth's diameter.
 
-### 2. Cohort Fractional Shares (Pie Chart)
-Using customizable boundaries, the dataset is segmented to find the precise percentage of discovered worlds that fit a chosen window (e.g., Earth-sized variants between `1.0` and `3.0` Earth diameters).
+## Run it
 
-### 3. Comparison Metrics
-Returns programmatic outputs determining the baseline differences from Earth:
-> *"The mean exoplanet radius is X.XX Earth radii. On average, discovered celestial bodies are XX.X% LARGER than Earth."*
-
----
-
-## 🛠️ Tech Stack & Dependencies
-
-* **Language:** Python 3.10+
-* **Data Frameworks:** `pandas`, `numpy`
-* **Visualization Engines:** `matplotlib`, `seaborn`
-
-To install the required environment packages locally, run:
 ```bash
 pip install -r requirements.txt
+python Asteroid_Radius_Categorization.py
+```
+
+## Limits
+
+- One week and 30 asteroids is a small sample.
+- The diameters are estimates, so the midpoint is an approximation.
+
+## Data
+
+NASA Near Earth Object Web Service, through [api.nasa.gov](https://api.nasa.gov/).
